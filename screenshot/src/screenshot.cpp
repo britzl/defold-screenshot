@@ -1,7 +1,7 @@
 #if !defined(DM_HEADLESS)
 
 // Extension lib defines
-#define LIB_NAME "Screenshot"
+#define LIB_NAME "ScreenshotExt"
 #define MODULE_NAME "screenshot"
 
 #include <dmsdk/sdk.h>
@@ -55,11 +55,11 @@ dmExtension::Result FinalizeScreenshotExtension(dmExtension::Params* params) {
 //
 // DM_DECLARE_EXTENSION(symbol, name, app_init, app_final, init, update, on_event, final)
 
-DM_DECLARE_EXTENSION(Screenshot, LIB_NAME, AppInitializeScreenshotExtension, AppFinalizeScreenshotExtension, InitializeScreenshotExtension, 0, 0, FinalizeScreenshotExtension)
+DM_DECLARE_EXTENSION(ScreenshotExt, LIB_NAME, AppInitializeScreenshotExtension, AppFinalizeScreenshotExtension, InitializeScreenshotExtension, 0, 0, FinalizeScreenshotExtension)
 
 #else
 
 // dummy implementation
-extern "C" void Screenshot() {}
+extern "C" void ScreenshotExt() {}
 
 #endif

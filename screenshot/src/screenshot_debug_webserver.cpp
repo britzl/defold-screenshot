@@ -18,9 +18,9 @@
 #endif
 
 #include <dmsdk/dlib/time.h>
-#include <dmsdk/engine/extension.hpp>
+#include <dmsdk/dlib/webserver.h>
 
-static const char* DEBUG_SCREENSHOT_ENDPOINT = "/screenshot";
+static const char* DEBUG_SCREENSHOT_ENDPOINT = "/defold-screenshot";
 static dmWebServer::HServer g_WebServer = 0;
 static bool g_DebugEndpointRegistered = false;
 static uint32_t g_DebugScreenshotCounter = 0;
@@ -390,7 +390,13 @@ static void DebugScreenshotHandler(void* user_data, dmWebServer::Request* reques
 
 void RegisterDebugScreenshotEndpoint(dmExtension::AppParams* params)
 {
-	g_WebServer = dmEngine::GetWebServer(params);
+	// Defold 1.14.2 added the C++ registry accessor alongside three-argument extension registration.
+#if defined(DM_DECLARE_EXTENSION_3)
+	HContextRegistry registry = dmExtension::AppParamsGetContextRegistry(params);
+	g_WebServer = registry ? (dmWebServer::HServer)ContextRegistryGet(registry, WEBSERVER_CONTEXT_NAME) : 0;
+#else
+	g_WebServer = (dmWebServer::HServer)ExtensionAppParamsGetContextByName(params, "webserver");
+#endif
 	if (!g_WebServer)
 	{
 		return;

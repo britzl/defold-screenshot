@@ -69,8 +69,10 @@ local pixels, w, h = screenshot.pixels()
 Native debug builds register a `GET`/`POST` endpoint on the Defold engine debug webserver:
 
 ```
-http://<host>:<engine-service-port>/screenshot
+http://<host>:<engine-service-port>/defold-screenshot
 ```
+
+If you used the previous `/screenshot` URL, switch to `/defold-screenshot`. Defold 1.14.4 uses the `/screenshot` prefix for its built-in screenshot service. The extension's `screenshot.*` Lua API is unchanged.
 
 The endpoint schedules a current viewport capture on the next post-render step, writes a PNG file to a writable debug screenshot directory, and returns the path as JSON:
 
